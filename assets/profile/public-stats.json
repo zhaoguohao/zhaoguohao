@@ -47,14 +47,14 @@
       "color": "#555555"
     },
     {
+      "name": "JavaScript",
+      "bytes": 17229,
+      "color": "#f1e05a"
+    },
+    {
       "name": "Objective-C++",
       "bytes": 16011,
       "color": "#6866fb"
-    },
-    {
-      "name": "JavaScript",
-      "bytes": 14454,
-      "color": "#f1e05a"
     },
     {
       "name": "PHP",
@@ -108,7 +108,7 @@
     }
   ],
   "owner": "zhaoguohao",
-  "updated_at": "2026-12-03T15:47:29.401027+08:00",
+  "updated_at": "2026-12-04T16:01:54.729711+08:00",
   "year": 2026,
   "commits": 316,
   "prs": 1,
