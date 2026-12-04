@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2e9">
+  <meta name="description" content="一张由海岸线演奏的海图。沿环线试听，推高潮位，听小岛从节奏里消失。">
+  <title>能听的海图 · Aurora</title>
+  <link rel="stylesheet" href="./sea.css">
+  <script defer src="../atlas/vendor/d3-array-3.2.4.min.js"></script>
+  <script defer src="../atlas/vendor/d3-contour-4.0.2.min.js"></script>
+  <script type="module" src="./instrument.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="home-link" href="../"><i aria-hidden="true"></i>Aurora <span>/ 作品集</span></a>
+    <nav aria-label="相关作品"><a href="../atlas/">潮汐图室 ↗</a><a href="../loops/">回环唱片 ↗</a></nav>
+  </header>
+  <main class="instrument">
+    <header class="intro">
+      <h1>能听的<span>海图</span></h1>
+      <p>指针沿环线巡航，上岸敲木音，入海响铃音。推高潮位，听一座小岛从节奏里消失。</p>
+    </header>
+    <figure class="chart">
+      <div class="plate" role="img" aria-label="环形海图，实心点是上岸，空心点是入海。">
+        <img class="print" src="./chart.webp" width="800" height="800" alt="">
+        <canvas id="geography" hidden aria-hidden="true"></canvas>
+        <canvas id="needle" hidden aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <span><i class="key land"></i>上岸 · 木音</span>
+        <span><i class="key water"></i>入海 · 铃音</span>
+      </figcaption>
+    </figure>
+    <section class="console" aria-label="海图演奏台" hidden>
+      <button class="listen" id="listen" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>开始试听</span></button>
+      <p class="status" id="status" role="status"></p>
+      <div class="tide-control">
+        <div class="label-row"><label for="tide">潮位</label><output id="tide-value" for="tide">0 m</output></div>
+        <input id="tide" type="range" min="-25" max="80" step="5" value="0" aria-valuetext="0 米" aria-describedby="score-reading">
+        <div class="ends" aria-hidden="true"><span>低潮 −25 m</span><span>高潮 +80 m</span></div>
+      </div>
+      <div class="score">
+        <div class="label-row" id="score-reading"><span>每圈声谱</span><span><strong id="hits"></strong> 声 <i>/</i> 8 秒</span></div>
+        <div class="measure" aria-hidden="true"><div id="marks"></div><i id="playhead"></i></div>
+      </div>
+    </section>
+    <p class="static-note" id="fallback">当前展示零米潮位的海图。启用 JavaScript 后，<a href="">重新加载</a>即可调潮、试听。</p>
+  </main>
+</body>
+</html>
